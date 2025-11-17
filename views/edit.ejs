@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Task</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    form {
+      background: #fff;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      border-radius: 8px;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      font-size: 16px;
+    }
+
+    button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    button:hover {
+      background: #45a049;
+    }
+
+    a {
+      display: block;
+      text-align: center;
+      margin-top: 10px;
+      text-decoration: none;
+      color: #2196F3;
+    }
+  </style>
+</head>
+<body>
+  <h1>✏️ Edit Task</h1>
+
+  <form action="/updateData" method="POST">
+    <input type="hidden" name="id" value="<%= todo.id %>" />
+
+    <input type="text" name="task" value="<%= todo.task %>" required />
+
+    <select name="status" required>
+      <option value="Pending" <%= todo.status === "Pending" ? "selected" : "" %>>Pending</option>
+      <option value="Done" <%= todo.status === "Done" ? "selected" : "" %>>Done</option>
+    </select>
+
+    <button type="submit">Update Task</button>
+  </form>
+
+  <a href="/">⬅ Back to
